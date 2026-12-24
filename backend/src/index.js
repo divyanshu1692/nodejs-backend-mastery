@@ -6,6 +6,10 @@ dotenv.config({
     path: "./.env"
 })
 
+if(!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is not defined in env.")
+}
+
 const startServer = async () => {
     try {
         await connectDB();

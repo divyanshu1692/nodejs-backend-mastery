@@ -1,10 +1,16 @@
 import { Router } from "express";
-import { loginUser, logoutUser, registerUser } from "../controllers/user.controller.js";
+import * as authController from "../controllers/user.controller.js";
 
 const router = Router();
 
-router.route("/register").post(registerUser);
-router.route("/login").post(loginUser)
-router.route("/logout").post(logoutUser);
+router.route("/register").post(authController.registerUser);
+router.route("/login").post(authController.loginUser)
+router.route("/logout").post(authController.logoutUser);
+
+// Get - /get-me
+router.route("/get-me").get(authController.getMe);
+
+// Get - /refresh-token
+router.route("/refresh-token").get(authController.refreshToken);
 
 export default router;
