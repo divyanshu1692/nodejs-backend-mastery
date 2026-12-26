@@ -23,6 +23,10 @@ const userSchema = new Schema({
         required: true,
         trim: true,
         unique: true
+    },
+    verified: {
+        type: Boolean,
+        default: false
     }
 }, {
     timestamps: true
